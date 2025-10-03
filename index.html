@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Кликер</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>💰 <span id="totalBalance">100</span> монет</h1>
+            <p>💪 Сила клика: <span id="clickPower">1</span></p>
+        </header>
+
+        <!-- Main Content Tabs -->
+        <div class="tabs-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="clicker">🎮 Кликер</button>
+                <button class="tab-btn" data-tab="business">🏢 Бизнес</button>
+                <button class="tab-btn" data-tab="friends">👥 Друзья</button>
+                <button class="tab-btn" data-tab="tasks">📋 Задания</button>
+            </div>
+
+            <!-- Tab 1: Clicker Game -->
+            <div id="clicker-tab" class="tab-content active">
+                <div class="clicker-area">
+                    <button id="clickButton" class="clicker-btn">🎯 КЛИКАЙ!</button>
+                    <div class="stats">
+                        <p>Всего кликов: <span id="totalClicks">0</span></p>
+                    </div>
+                </div>
+                
+                <div class="upgrades-section">
+                    <h3>💪 Улучшения клика</h3>
+                    <div id="clickUpgrades" class="upgrades-grid"></div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Business -->
+            <div id="business-tab" class="tab-content">
+                <div class="business-header">
+                    <h3>🏢 Мои бизнесы</h3>
+                    <p>Пассивный доход: <span id="passiveIncome">0</span>/сек</p>
+                </div>
+                <div id="businessList" class="business-list"></div>
+            </div>
+
+            <!-- Tab 3: Friends -->
+            <div id="friends-tab" class="tab-content">
+                <div class="friends-container">
+                    <div class="referral-card">
+                        <h4>👋 Пригласи друзей</h4>
+                        <p>Получи <strong>100 монет</strong> за каждого друга!</p>
+                        <button id="shareButton" class="share-btn">📤 Поделиться ссылкой</button>
+                    </div>
+                    
+                    <div class="friends-stats">
+                        <div class="stat-item">
+                            <span>Приглашено друзей:</span>
+                            <strong id="friendsCount">0</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Бонус от друзей:</span>
+                            <strong id="friendsBonus">+0/сек</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Tasks -->
+            <div id="tasks-tab" class="tab-content">
+                <div class="tasks-header">
+                    <h3>🎯 Ежедневные задания</h3>
+                    <p>Выполняй задания и получай награды!</p>
+                </div>
+                <div id="tasksList" class="tasks-list"></div>
+                
+                <div class="achievements-section">
+                    <h4>🏆 Достижения</h4>
+                    <div id="achievementsList" class="achievements-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
